@@ -1,0 +1,18 @@
+# ChameleonVoice (实时语音匿名化) 依赖
+# Python 3.11+ 强制
+numpy>=1.26
+scipy>=1.11
+sounddevice>=0.4.6
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-multipart>=0.0.9
+
+# --- 测试 ---
+pytest>=8.0
+httpx>=0.27,<1
+
+# --- 可选：离线评估（NFR-03 / NFR-04 验收时手动安装） ---
+# faster-whisper>=1.0     # 转写 WER 评估
+# resemblyzer>=0.1.3      # 声纹余弦相似度评估
+# soundfile>=0.12         # WAV 回灌读写
