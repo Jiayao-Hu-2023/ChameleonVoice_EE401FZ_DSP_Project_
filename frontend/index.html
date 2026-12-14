@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7eaf3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04050a">
+<title>ChameleonVoice · Voice Anonymization</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<!-- ===== SVG icon sprite (one visual language, SF-Symbols-like) ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9.5v5M8.5 6v12M13 3.5v17M17.5 6v12M21 9.5v5"/></g></symbol>
+  <symbol id="i-chameleon" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- casque, back and spiral tail in one continuous stroke -->
+      <path d="M5.8 7.4C7.8 5.9 10.6 5.7 13 6.4c.6.2 1.1.4 1.5.6 2.9 1.1 5 2.9 5.4 5.2.3 2.3-1.3 4.3-3.4 4.5-1.7.2-3.1-.9-3.3-2.4-.2-1.3.7-2.4 1.9-2.4"/>
+      <!-- belly, closing at the throat -->
+      <path d="M13.6 16.6c-.9 1.3-2.4 2.1-4.1 2.1H8.9c-2.9 0-5.1-2-5.1-4.7 0-1.6.7-3 1.9-4"/>
+      <!-- legs -->
+      <path d="M8.4 18.8v2M12.8 18.2l.5 2.2"/>
+      <!-- mouth -->
+      <path d="M3.6 13.1c.6.7 1.5 1.1 2.4 1.1"/>
+    </g>
+    <circle cx="6.6" cy="10.8" r="2" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="6.6" cy="10.8" r="0.9" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></g></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5v-1a8 8 0 0 1 16 0v1"/><rect x="3.5" y="13" width="4.5" height="7" rx="2"/><rect x="16" y="13" width="4.5" height="7" rx="2"/></g></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4v-5Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.6a8 8 0 0 1 0 10.8"/></g></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4v-5Z"/><path d="M15.8 9.7l4.6 4.6M20.4 9.7l-4.6 4.6"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h8.6M17.4 7H20M4 17h2.6M11.4 17H20"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M10.3 20V6M15.6 20v-9M21 20v-4.5"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 7.5a2 2 0 0 1 2-2h4.2l2 2.3h6.8a2 2 0 0 1 2 2v8.2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3.5M12 4.5V15M7.5 10.5 12 15l4.5-4.5"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3c-.7-.4-1.6.1-1.6.9Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></g></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="5.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="currentColor"><path d="M11 6.5 12.6 11 17 12.6 12.6 14.2 11 18.7 9.4 14.2 5 12.6 9.4 11 11 6.5Z"/><path d="M18.3 4 19 6l2 0.7-2 0.7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.5"/></g></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 3.2 19.5a1 1 0 0 0 .9 1.5h15.8a1 1 0 0 0 .9-1.5L12 4.2Z"/><path d="M12 10v4.2M12 17.5v.3"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.2V6.3A2.3 2.3 0 0 1 7.8 4h11.7v13.2H7.8a2.3 2.3 0 0 0-2.3 2.3 2.3 2.3 0 0 0 2.3 2.3h11.7"/><path d="M9.5 8h6"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 3 6.5 13h4.2L10 21l7.5-10h-4.2L13 3Z"/></symbol>
+  <symbol id="i-play-circle" viewBox="0 0 24 24"><g><circle fill="none" stroke="currentColor" stroke-width="1.6" cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M10.2 8.8v6.4l5.2-3.2-5.2-3.2Z"/></g></symbol>
+</svg>
+
+<!-- ===== Floating banners (functional layer) ===== -->
+<div class="toast-zone">
+  <div id="err_box" class="banner banner-error glass is-hidden" role="alert"></div>
+  <div id="hint_box" class="banner banner-hint glass is-hidden" role="status"></div>
+</div>
+
+<div class="page">
+
+  <!-- ===== Floating glass toolbar ===== -->
+  <header class="toolbar glass">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic"><use href="#i-chameleon"/></svg></span>
+      <span class="brand-name">ChameleonVoice</span>
+    </div>
+    <select id="tab_select" class="control tab-select" aria-label="Console mode">
+      <option value="live">Live Console</option>
+      <option value="offline">Offline Processing</option>
+    </select>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <h1>Voice Anonymization</h1>
+    <p>Real-time DSP console · duplex dual-channel output · anonymized VoIP stream + local monitor · 10 ms blocks @ 48 kHz</p>
+  </section>
+
+  <!-- ============================================================
+       TAB 1 · LIVE CONSOLE
+       ============================================================ -->
+  <div id="tab_live" class="tab-panel">
+
+    <!-- Devices & transport -->
+    <section class="card span-2">
+      <h2 class="sec-title"><svg class="ic"><use href="#i-mic"/></svg>Devices &amp; Transport</h2>
+      <div class="device-grid">
+        <div>
+          <label class="field-label" for="select_input"><svg class="ic"><use href="#i-mic"/></svg>Input device (microphone)</label>
+          <select id="select_input" class="control"></select>
+        </div>
+        <div>
+          <label class="field-label" for="select_voip"><svg class="ic"><use href="#i-speaker"/></svg>VoIP output (virtual card)</label>
+          <select id="select_voip" class="control"></select>
+        </div>
+        <div>
+          <label class="field-label" for="select_monitor"><svg class="ic"><use href="#i-head"/></svg>Local monitor (headphones)</label>
+          <select id="select_monitor" class="control"></select>
+        </div>
+      </div>
+      <div class="start-row">
+        <button id="btn_start" type="button" class="btn btn-lg btn-primary"><svg class="ic"><use href="#i-play"/></svg><span>Start Anonymized Call</span></button>
+        <span class="start-hint">Parameters apply on the next 10 ms block while running — no audio restart needed</span>
+      </div>
+      <div class="status-row">
+        <div id="live_status_chips" class="status-cell">
+          <span id="ws_dot" class="dot"></span>
+          <span id="ws_text">Telemetry offline</span>
+        </div>
+        <div id="run_status" class="chip">Not Running</div>
+      </div>
+    </section>
+
+    <!-- Presets & DSP parameters -->
+    <section class="card">
+      <h2 class="sec-title"><svg class="ic"><use href="#i-grid"/></svg>Voice Presets<span class="spacer"></span><button id="btn_recommend_live" type="button" class="btn btn-sm btn-tint"><svg class="ic"><use href="#i-sparkle"/></svg><span>Auto-recommend</span></button></h2>
+      <div id="seg_presets_live" class="segmented seg-presets">
+        <button id="preset_original" type="button" data-preset="Original">Original</button>
+        <button id="preset_male" type="button" data-preset="Male">Male</button>
+        <button id="preset_female" type="button" data-preset="Female">Female</button>
+        <button id="preset_cartoon" type="button" data-preset="Cartoon">Cartoon</button>
+        <button id="preset_robot" type="button" data-preset="Robot">Robot</button>
+        <span class="seg-thumb" aria-hidden="true"></span>
+      </div>
+
+      <h2 class="sec-title sec-title-sub"><svg class="ic"><use href="#i-sliders"/></svg>DSP Parameters</h2>
+      <div class="param">
+        <div class="param-head"><label for="slider_semitones">Pitch shift</label><span id="val_semitones" class="value">+0.0 st</span></div>
+        <input id="slider_semitones" type="range" min="-24" max="24" step="0.5" value="0" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_formant">Formant ratio α</label><span id="val_formant" class="value">×1.00</span></div>
+        <input id="slider_formant" type="range" min="0.25" max="4" step="0.01" value="1" class="range">
+      </div>
+    </section>
+
+    <!-- Monitor mix -->
+    <section class="card">
+      <h2 class="sec-title"><svg class="ic"><use href="#i-head"/></svg>Local Monitor Mix</h2>
+      <div class="param">
+        <div class="param-head"><label for="slider_wet_ratio">Wet mix ratio λ</label><span id="val_wet_ratio" class="value">65%</span></div>
+        <input id="slider_wet_ratio" type="range" min="0" max="100" step="1" value="65" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_voip_gain">VoIP output gain</label><span id="val_voip_gain" class="value">+0.0 dB</span></div>
+        <input id="slider_voip_gain" type="range" min="-12" max="6" step="0.5" value="0" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_monitor_gain">Monitor gain</label><span id="val_monitor_gain" class="value">+0.0 dB</span></div>
+        <input id="slider_monitor_gain" type="range" min="-12" max="6" step="0.5" value="0" class="range">
+      </div>
+      <button id="btn_mute_monitor" type="button" class="btn btn-secondary btn-block btn-sm mt-16" aria-pressed="false"><svg class="ic"><use href="#i-mute"/></svg><span>Mute Monitor</span></button>
+    </section>
+
+    <!-- Telemetry -->
+    <section class="card span-2">
+      <h2 class="sec-title"><svg class="ic"><use href="#i-chart"/></svg>Live Levels &amp; Telemetry (10 Hz)</h2>
+      <canvas id="canvas_level" width="900" height="72" class="meter-canvas"></canvas>
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Input RMS</div><div id="chip_rms" class="v">0.000</div></div>
+        <div class="stat"><div class="k">Pitch F0</div><div id="chip_f0" class="v">— Hz</div></div>
+        <div class="stat"><div class="k">RTF</div><div id="chip_rtf" class="v">0.00</div></div>
+        <div class="stat"><div class="k">Dropouts (xruns)</div><div id="chip_xruns" class="v">0</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       TAB 2 · OFFLINE PROCESSING
+       ============================================================ -->
+  <div id="tab_offline" class="tab-panel is-hidden">
+
+    <!-- Step 1 · Audio source -->
+    <section class="card span-2">
+      <h2 class="sec-title"><span class="step-num">1</span><svg class="ic"><use href="#i-mic"/></svg>Audio Source</h2>
+      <div class="source-grid">
+        <div class="panel">
+          <div class="panel-title">Microphone recording</div>
+          <div class="rec-buttons">
+            <button id="btn_rec_start" type="button" class="btn btn-primary btn-sm"><svg class="ic"><use href="#i-rec"/></svg><span>Start Recording</span></button>
+            <button id="btn_rec_pause" type="button" class="btn btn-secondary btn-sm" disabled><svg class="ic"><use href="#i-pause"/></svg><span>Pause</span></button>
+            <button id="btn_rec_stop" type="button" class="btn btn-secondary btn-sm btn-hover-danger" disabled><svg class="ic"><use href="#i-stop"/></svg><span>Stop &amp; Use</span></button>
+          </div>
+          <div class="rec-row">
+            <span id="rec_timer" class="rec-timer">00:00.0</span>
+            <div class="meter-track-sm"><div id="rec_level" class="meter-fill-sm"></div></div>
+            <span id="rec_state" class="rec-state">Not recorded</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Upload audio · MP3 / WAV / AAC / M4A / OGG / FLAC / WebM · up to 100 MB</div>
+          <label id="drop_zone" class="drop-zone">
+            <svg class="ic"><use href="#i-wave"/></svg>
+            <span>Click to choose, or drag a file here</span>
+            <input id="file_input" type="file" class="is-hidden" accept=".mp3,.wav,.aac,.m4a,.ogg,.oga,.flac,.webm,audio/*">
+          </label>
+          <div id="file_info" class="file-note is-hidden"></div>
+        </div>
+      </div>
+      <div id="src_bar" class="ok-bar is-hidden mt-16">
+        <span id="src_text"></span>
+        <button id="btn_src_clear" type="button" class="btn btn-sm btn-ghost"><svg class="ic"><use href="#i-x"/></svg><span>Clear</span></button>
+      </div>
+    </section>
+
+    <!-- Step 2 · Voice parameters -->
+    <section class="card">
+      <h2 class="sec-title"><span class="step-num">2</span><svg class="ic"><use href="#i-sliders"/></svg>Voice Parameters<span class="spacer"></span><button id="btn_recommend_offline" type="button" class="btn btn-sm btn-tint"><svg class="ic"><use href="#i-sparkle"/></svg><span>Auto-recommend</span></button></h2>
+      <div id="seg_presets_offline" class="segmented seg-presets">
+        <button id="opreset_original" type="button" data-preset="Original">Original</button>
+        <button id="opreset_male" type="button" data-preset="Male">Male</button>
+        <button id="opreset_female" type="button" data-preset="Female">Female</button>
+        <button id="opreset_cartoon" type="button" data-preset="Cartoon">Cartoon</button>
+        <button id="opreset_robot" type="button" data-preset="Robot">Robot</button>
+        <span class="seg-thumb" aria-hidden="true"></span>
+      </div>
+      <div class="param sec-title-sub">
+        <div class="param-head"><label for="slider_osemitones">Pitch shift</label><span id="val_osemitones" class="value">+0.0 st</span></div>
+        <input id="slider_osemitones" type="range" min="-24" max="24" step="0.01" value="0" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_oformant">Formant ratio α</label><span id="val_oformant" class="value">×1.00</span></div>
+        <input id="slider_oformant" type="range" min="0.25" max="4" step="0.001" value="1" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_obreath">Breath intensity</label><span id="val_obreath" class="value">0.00</span></div>
+        <input id="slider_obreath" type="range" min="0" max="1" step="0.001" value="0" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_oring">Ring-modulation depth</label><span id="val_oring" class="value">0.00</span></div>
+        <input id="slider_oring" type="range" min="0" max="1" step="0.01" value="0" class="range">
+      </div>
+      <div class="param">
+        <div class="param-head"><label for="slider_oout_gain">Output gain</label><span id="val_oout_gain" class="value">+0.0 dB</span></div>
+        <input id="slider_oout_gain" type="range" min="-12" max="6" step="0.5" value="0" class="range">
+      </div>
+      <label class="switch-row">
+        <input id="chk_robot" type="checkbox" class="switch">
+        <span>Robot voice — locks F0 at 110 Hz and overrides the pitch slider</span>
+      </label>
+    </section>
+
+    <!-- Step 3 · Process -->
+    <section class="card">
+      <h2 class="sec-title"><span class="step-num">3</span><svg class="ic"><use href="#i-bolt"/></svg>Start Processing</h2>
+      <button id="btn_process" type="button" class="btn btn-lg btn-primary btn-block" disabled><svg class="ic"><use href="#i-bolt"/></svg><span>Start Voice Processing</span></button>
+      <div id="proc_panel" class="proc-panel is-hidden">
+        <div class="progress-head">
+          <span id="proc_stage" class="progress-stage"><span class="spinner"></span><span>Preparing…</span></span>
+          <span id="proc_pct" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track"><div id="proc_bar" class="progress-fill"></div></div>
+        <div id="proc_eta" class="progress-eta"></div>
+      </div>
+    </section>
+
+    <!-- Step 4 · Result -->
+    <section class="card span-2">
+      <h2 class="sec-title"><span class="step-num">4</span><svg class="ic"><use href="#i-play-circle"/></svg>Result Playback &amp; Download</h2>
+      <div id="result_empty" class="empty-note">Processed audio will appear here after processing completes</div>
+      <div id="result_panel" class="is-hidden">
+        <div id="result_info" class="result-info"></div>
+        <div class="panel player-box">
+          <audio id="player" preload="auto"></audio>
+          <div class="player-row">
+            <button id="btn_play" type="button" class="btn btn-primary"><svg class="ic"><use href="#i-play"/></svg><span>Play</span></button>
+            <button id="btn_audio_stop" type="button" class="btn btn-secondary"><svg class="ic"><use href="#i-stop"/></svg><span>Stop</span></button>
+            <div class="volume-cluster">
+              <svg class="ic"><use href="#i-speaker"/></svg>
+              <input id="slider_volume" type="range" min="0" max="100" step="1" value="100" class="range">
+              <span id="val_volume" class="volume-value">100%</span>
+            </div>
+          </div>
+          <div class="player-row seek-row">
+            <span id="t_cur" class="time-label">0:00</span>
+            <input id="slider_seek" type="range" min="0" max="1000" step="1" value="0" class="range">
+            <span id="t_dur" class="time-label right">0:00</span>
+          </div>
+        </div>
+        <div class="download-row">
+          <a id="btn_dl_wav" class="btn btn-tint" download><svg class="ic"><use href="#i-down"/></svg><span>Download WAV (48 kHz / 16-bit)</span></a>
+          <button id="btn_dl_mp3" type="button" class="btn btn-secondary" disabled><svg class="ic"><use href="#i-down"/></svg><span>Download MP3 (128 kbps)</span></button>
+          <span id="dl_state" class="rec-state"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section class="card span-2">
+      <h2 class="sec-title"><svg class="ic"><use href="#i-book"/></svg>User Guide</h2>
+      <ol class="guide-list">
+        <li>Pick a source: click "Start Recording" (the browser will request microphone permission — allow it; if denied, re-enable via the lock icon in the address bar), or upload a local audio file.</li>
+        <li>Adjust the voice parameters, or pick a preset (Original / Male / Female / Cartoon / Robot).</li>
+        <li>Click "Start Voice Processing": the file is decoded in your browser, converted to 48 kHz WAV and uploaded; processing runs in a server background thread so the page stays responsive.</li>
+        <li>When done, preview the result and download it as WAV or MP3.</li>
+      </ol>
+      <div class="guide-note">Troubleshooting: no recording sound → check the system input device; upload failed → confirm the format is supported, ≤100 MB and ≤15 minutes; processing failed → see the red banner at the top.</div>
+    </section>
+  </div>
+
+  <!-- <footer class="app-footer">
+    <div>DSP chain: DC blocking → VAD → YIN pitch → WSOLA pitch shift → cepstral formant shaping → effects → soft limiter</div>
+    <div>Stability first — queues drop old blocks when full instead of crashing</div>
+  </footer> -->
+</div>
+
+<!-- ===== Auto-recommend wizard sheet ===== -->
+<div id="wizard_overlay" class="sheet-overlay is-hidden">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Auto-recommend parameters">
+    <div class="sheet-head">
+      <h3><svg class="ic"><use href="#i-sparkle"/></svg>Auto-recommend</h3>
+      <button id="wizard_close" type="button" class="btn btn-sm btn-secondary"><svg class="ic"><use href="#i-x"/></svg><span>Close</span></button>
+    </div>
+    <div id="wizard_body"></div>
+    <div class="sheet-foot">
+      <button id="wizard_back" type="button" class="btn btn-secondary is-hidden"><svg class="ic"><use href="#i-chev-l"/></svg><span>Back</span></button>
+      <span class="spacer"></span>
+      <button id="wizard_apply" type="button" class="btn btn-primary is-hidden"><svg class="ic"><use href="#i-check"/></svg><span>Apply</span></button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const api = (path, body) => fetch(path, body ? {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  } : {}).then(r => r.json().then(d => ({ ok: r.ok, data: d })));
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const ICON = (id) => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+const fmtDb = (v) => (v > 0 ? "+" : "") + (+v).toFixed(1) + " dB";
+
+/* ---------- floating banners ---------- */
+let errTimer = null;
+function showError(msg) {
+  const box = $("err_box");
+  box.innerHTML = ICON("i-warn") + "<span>" + escHtml(msg) + "</span>";
+  box.classList.remove("is-hidden");
+  clearTimeout(errTimer);
+  errTimer = setTimeout(() => box.classList.add("is-hidden"), 8000);
+}
+function showHint(msg) {
+  const box = $("hint_box");
+  box.innerHTML = ICON("i-info") + "<span>" + escHtml(msg) + "</span>";
+  box.classList.remove("is-hidden");
+  setTimeout(() => box.classList.add("is-hidden"), 6000);
+}
+
+/* ---------- segmented controls ---------- */
+function makeSegmented(root, onChange) {
+  const btns = [...root.querySelectorAll("button")];
+  const thumb = root.querySelector(".seg-thumb");
+  thumb.style.width = `calc((100% - 6px) / ${btns.length})`;
+  const set = (i) => {
+    btns.forEach((b, j) => {
+      b.classList.toggle("seg-on", j === i);
+      b.setAttribute("aria-selected", String(j === i));
+    });
+    thumb.style.transform = `translateX(${i * 100}%)`;
+  };
+  btns.forEach((b, i) => b.addEventListener("click", () => { set(i); onChange?.(i, b); }));
+  return { set };
+}
+
+function switchTab(tab) {
+  const live = tab === "live";
+  $("tab_live").classList.toggle("is-hidden", !live);
+  $("tab_offline").classList.toggle("is-hidden", live);
+  document.body.dataset.tab = live ? "live" : "offline";
+  $("tab_select").value = live ? "live" : "offline";
+  refreshPalette();   // accent scope changed → re-read the meter palette once per switch
+  if (live) sizeCanvas();
+}
+$("tab_select").addEventListener("change", (e) => switchTab(e.target.value));
+
+/* ============================================================
+ * LIVE CONSOLE
+ * ============================================================ */
+
+/* ---------- 50ms throttle (spec §8 interaction constraint) ---------- */
+function throttle(fn, ms) {
+  let last = 0, timer = null, pending = null;
+  return (...args) => {
+    pending = args;
+    const run = () => { last = Date.now(); timer = null; fn(...pending); };
+    if (Date.now() - last >= ms) run();
+    else if (!timer) timer = setTimeout(run, ms - (Date.now() - last));
+  };
+}
+const pushParams = throttle((payload) => {
+  api("/api/params", payload).then(({ ok, data }) => {
+    if (!ok) showError("Failed to update parameters: " + (data?.detail || ""));
+  }).catch(e => showError("Failed to update parameters: " + e));
+}, 50);
+
+/* ---------- sliders (filled track up to the thumb) ---------- */
+function paintSlider(el) {
+  const min = +el.min || 0, max = +el.max || 100;
+  el.style.setProperty("--fill", (((+el.value - min) / (max - min)) * 100).toFixed(2) + "%");
+}
+document.querySelectorAll('input[type="range"]').forEach((el) => {
+  paintSlider(el);
+  el.addEventListener("input", () => paintSlider(el));
+});
+
+const sliders = [
+  { id: "slider_semitones",   val: "val_semitones",   fmt: v => (v > 0 ? "+" : "") + (+v).toFixed(1) + " st", key: "semitones",      map: v => +v },
+  { id: "slider_formant",     val: "val_formant",     fmt: v => "×" + (+v).toFixed(2),                        key: "formant_ratio",  map: v => +v },
+  { id: "slider_wet_ratio",   val: "val_wet_ratio",   fmt: v => v + "%",                                      key: "wet_ratio",      map: v => +v / 100 },
+  { id: "slider_voip_gain",   val: "val_voip_gain",   fmt: fmtDb,                                             key: "voip_gain_db",   map: v => +v },
+  { id: "slider_monitor_gain",val: "val_monitor_gain",fmt: fmtDb,                                             key: "monitor_gain_db",map: v => +v },
+];
+sliders.forEach(s => {
+  $(s.id).addEventListener("input", () => {
+    $(s.val).textContent = s.fmt($(s.id).value);
+    if (s.key === "monitor_gain_db" && muted) setMuted(false, false, false);   // dragging unmutes, keeps the dragged value
+    pushParams({ [s.key]: s.map($(s.id).value) });
+  });
+});
+
+/* ---------- mute monitor (monitor_gain → -80dB ≈ -inf) ---------- */
+let muted = false, savedMonitorGain = 0;
+function setMuted(state, send = true, restoreValue = true) {
+  const was = muted;
+  muted = state;
+  $("btn_mute_monitor").classList.toggle("is-active", muted);
+  $("btn_mute_monitor").setAttribute("aria-pressed", String(muted));
+  $("btn_mute_monitor").innerHTML = ICON("i-mute") + "<span>" +
+    (muted ? "Monitor Muted · Click to Restore" : "Mute Monitor") + "</span>";
+  if (muted) savedMonitorGain = +$("slider_monitor_gain").value;
+  else if (was && restoreValue) {
+    $("slider_monitor_gain").value = savedMonitorGain;
+    paintSlider($("slider_monitor_gain"));
+    $("val_monitor_gain").textContent = fmtDb(savedMonitorGain);
+  }
+  if (send) pushParams({ monitor_gain_db: muted ? -80 : +$("slider_monitor_gain").value });
+}
+$("btn_mute_monitor").addEventListener("click", () => setMuted(!muted));
+
+/* ---------- presets ---------- */
+const segLivePresets = makeSegmented($("seg_presets_live"), async (i, btn) => {
+  const { ok, data } = await api("/api/preset", { name: btn.dataset.preset }).catch(() => ({ ok: false, data: {} }));
+  if (!ok) return showError("Preset failed: " + (data?.detail || ""));
+  syncFromApplied(data.applied);
+});
+segLivePresets.set(0);
+
+function syncFromApplied(p) {
+  if (!p) return;
+  $("slider_semitones").value = p.semitones;
+  $("val_semitones").textContent = (p.semitones > 0 ? "+" : "") + (+p.semitones).toFixed(1) + " st";
+  $("slider_formant").value = p.formant_ratio;
+  $("val_formant").textContent = "×" + String(p.formant_ratio);
+  $("slider_wet_ratio").value = Math.round(p.wet_ratio * 100);
+  $("val_wet_ratio").textContent = Math.round(p.wet_ratio * 100) + "%";
+  ["slider_semitones", "slider_formant", "slider_wet_ratio"].forEach(id => paintSlider($(id)));
+}
+
+/* ---------- device enumeration ---------- */
+function fillSelect(sel, list, prefer) {
+  sel.innerHTML = "";
+  list.forEach(d => {
+    const opt = document.createElement("option");
+    opt.value = d.idx;
+    opt.textContent = `[${d.idx}] ${d.name}${d.virtual ? " · virtual" : ""}${d.default ? " · default" : ""}`;
+    sel.appendChild(opt);
+  });
+  if (prefer) {
+    const hit = list.find(prefer);
+    if (hit) sel.value = String(hit.idx);
+  }
+}
+async function loadDevices() {
+  const { ok, data } = await api("/api/devices").catch(() => ({ ok: false, data: null }));
+  if (!ok || !data) return showError("Device enumeration failed");
+  if (!data.available) return showError("Audio subsystem unavailable: " + (data.error || "no audio devices detected"));
+  if (!data.inputs.length && !data.outputs.length)
+    return showError("No audio devices detected. If a virtual sound card is missing: " +
+      "install VB-Cable (Windows) / BlackHole (macOS), then refresh");
+  fillSelect($("select_input"), data.inputs,  d => d.default || /mic|麦克|microphone/i.test(d.name));
+  fillSelect($("select_voip"),  data.outputs, d => d.virtual);
+  fillSelect($("select_monitor"), data.outputs, d => !d.virtual && d.default);
+}
+loadDevices();
+
+/* ---------- start / stop ---------- */
+let running = false;
+const START_LABEL = ICON("i-play") + "<span>Start Anonymized Call</span>";
+$("btn_start").addEventListener("click", async () => {
+  if (!running) {
+    const body = {
+      input_device:   +$("select_input").value,
+      voip_device:    +$("select_voip").value,
+      monitor_device: +$("select_monitor").value,
+    };
+    let { ok, data } = await api("/api/start", body).catch(() => ({ ok: false, data: {} }));
+    // 兜底：后端仍在运行（409，如页面刷新导致 UI 状态不同步）→ 先停再重试一次
+    if (!ok && (data?.detail || "").includes("already running")) {
+      await api("/api/stop", {}).catch(() => {});
+      ({ ok, data } = await api("/api/start", body).catch(() => ({ ok: false, data: {} })));
+    }
+    if (!ok) return showError("Start failed: " + (data?.detail || "check the selected devices"));
+    running = true;
+    $("btn_start").innerHTML = ICON("i-stop") + "<span>Stop</span>";
+    $("btn_start").className = "btn btn-lg btn-danger";
+    $("run_status").textContent = `Running · est. latency ${data.latency_ms}ms`;
+    $("run_status").className = "chip chip-ok";
+  } else {
+    // 必须显式传 body 使 api() 走 POST（后端只注册了 POST /api/stop，GET 会 405）
+    const { ok, data } = await api("/api/stop", {}).catch(() => ({ ok: false, data: {} }));
+    if (!ok) {
+      return showError("Stop failed: " + (data?.detail || "audio stack may still be running, click stop again"));
+    }
+    running = false;
+    $("btn_start").innerHTML = START_LABEL;
+    $("btn_start").className = "btn btn-lg btn-primary";
+    $("run_status").textContent = "Not Running";
+    $("run_status").className = "chip";
+  }
+});
+
+/* ---------- WebSocket telemetry (10Hz) ---------- */
+let ws = null, wsRetry = null;
+function connectWS() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onopen = () => {
+    $("ws_dot").className = "dot dot-ok";
+    $("ws_text").textContent = "Telemetry connected";
+  };
+  ws.onmessage = (ev) => {
+    const t = JSON.parse(ev.data);
+    $("chip_rms").textContent = (t.rms ?? 0).toFixed(3);
+    $("chip_f0").textContent = t.voiced ? Math.round(t.f0) + " Hz" : "— Hz";
+    $("chip_rtf").textContent = (t.rtf ?? 0).toFixed(2);
+    $("chip_xruns").textContent = t.xruns ?? 0;
+    $("chip_xruns").className = "v" + (t.xruns > 0 ? " value-danger" : "");
+    drawLevel(t.rms ?? 0, t.out_rms ?? 0, t.clip);
+  };
+  ws.onclose = () => {
+    $("ws_dot").className = "dot";
+    $("ws_text").textContent = "Telemetry reconnecting…";
+    wsRetry = setTimeout(connectWS, 2000);
+  };
+}
+connectWS();
+
+/* ---------- canvas level bars (DPR-crisp, token-driven palette) ---------- */
+const cv = $("canvas_level"), ctx2d = cv.getContext("2d");
+let palette = {};
+function refreshPalette() {
+  // body-scoped: accent tokens switch to green when the Offline tab is active
+  const s = getComputedStyle(document.body);
+  const v = (name) => s.getPropertyValue(name).trim();
+  palette = {
+    track: v("--meter-track"), inA: v("--accent"), inB: v("--accent-2"),
+    out: v("--meter-out"), clip: v("--danger"),
+    label: v("--label-3"), value: v("--label-2"),
+  };
+}
+refreshPalette();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", refreshPalette);
+
+function sizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 600, h = 72;
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", sizeCanvas);
+sizeCanvas();
+
+function rr(x, y, w, h, r) {
+  ctx2d.beginPath();
+  if (ctx2d.roundRect) ctx2d.roundRect(x, y, w, h, r);
+  else ctx2d.rect(x, y, w, h);
+}
+const dbNorm = (rms) => {
+  const db = 20 * Math.log10(Math.max(rms, 1e-6));
+  return Math.min(1, Math.max(0, (db + 60) / 60));
+};
+function drawLevel(rmsIn, rmsOut, clip) {
+  const W = cv.clientWidth, H = 72;
+  if (!W) return;
+  ctx2d.clearRect(0, 0, W, H);
+  const barX = 96, barW = W - 96 - 64;
+  const bar = (y, label, v, colors) => {
+    ctx2d.fillStyle = palette.track;
+    rr(barX, y, barW, 18, 6); ctx2d.fill();
+    const grad = ctx2d.createLinearGradient(barX, 0, barX + barW, 0);
+    grad.addColorStop(0, colors[0]); grad.addColorStop(1, colors[1]);
+    const fillW = barW * dbNorm(v);
+    if (fillW > 1) {
+      ctx2d.fillStyle = grad;
+      rr(barX, y, fillW, 18, 6); ctx2d.fill();
+    }
+    ctx2d.fillStyle = palette.label;
+    ctx2d.font = "500 11px -apple-system, 'Inter', sans-serif";
+    ctx2d.textAlign = "left"; ctx2d.textBaseline = "middle";
+    ctx2d.fillText(label, 10, y + 9.5);
+    ctx2d.fillStyle = palette.value;
+    ctx2d.textAlign = "right";
+    ctx2d.fillText(v.toFixed(3), W - 10, y + 9.5);
+  };
+  bar(10, "Input RMS", rmsIn, [palette.inA, palette.inB]);
+  bar(42, "Output RMS", rmsOut, clip ? [palette.clip, palette.clip] : [palette.out, palette.inB]);
+}
+
+/* ============================================================
+ * OFFLINE PROCESSING
+ * ============================================================ */
+const LIMITS = { maxFileMB: 100, maxUploadMB: 80, maxDurationS: 900, formats: ["mp3","wav","aac","m4a","ogg","oga","webm","flac"] };
+let audioCtx = null;            // lazy decoding AudioContext
+let source = null;              // { name, kind, audioBuffer, duration }
+let busy = false;               // processing pipeline running (locks input)
+let recorder = null, recStream = null, recChunks = [], recBlob = null;
+let recStartT = 0, recAccumMs = 0, recTimerId = null, recPaused = false;
+let analysing = false;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+const fmtTime = (s) => {
+  s = Math.max(0, s);
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return m + ":" + String(sec).padStart(2, "0");
+};
+function setButtons() {
+  $("btn_process").disabled = busy || !source;
+  $("btn_rec_start").disabled = busy;
+  $("file_input").disabled = busy;
+}
+
+/* ---------- recording (MediaRecorder + AnalyserNode level) ---------- */
+$("btn_rec_start").addEventListener("click", async () => {
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+  } catch (e) {
+    return showError(
+      e?.name === "NotAllowedError"
+        ? "Microphone permission denied: click the permission icon next to the address bar, allow microphone access, then retry."
+        : "Cannot open microphone: " + (e?.message || e) + " (check the system input device)"
+    );
+  }
+  const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]
+    .find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  try {
+    recorder = new MediaRecorder(recStream, mime ? { mimeType: mime } : undefined);
+  } catch (e) {
+    recStream.getTracks().forEach(t => t.stop());
+    return showError("This browser does not support recording (MediaRecorder): please use Chrome / Edge / Firefox.");
+  }
+  recChunks = []; recBlob = null; recPaused = false; recAccumMs = 0;
+  recorder.ondataavailable = (ev) => { if (ev.data.size) recChunks.push(ev.data); };
+  recorder.onstop = () => {
+    stopRecMeter();
+    recBlob = new Blob(recChunks, { type: recorder.mimeType || "audio/webm" });
+    loadSource(recBlob, "Recording " + new Date().toLocaleTimeString(), "rec");
+  };
+  recorder.start(250);
+  recStartT = performance.now();
+  $("btn_rec_start").disabled = true;
+  $("btn_rec_pause").disabled = false;
+  $("btn_rec_pause").innerHTML = ICON("i-pause") + "<span>Pause</span>";
+  $("btn_rec_stop").disabled = false;
+  $("rec_state").textContent = "Recording…";
+  recTimerId = setInterval(() => {
+    if (!recPaused) $("rec_timer").textContent = fmtRec();
+  }, 100);
+  startRecMeter();
+});
+const fmtRec = () => {
+  const ms = recAccumMs + (performance.now() - recStartT);
+  const s = ms / 1000;
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" +
+         String(Math.floor(s % 60)).padStart(2, "0") + "." + Math.floor((s * 10) % 10);
+};
+
+$("btn_rec_pause").addEventListener("click", () => {
+  if (!recorder) return;
+  if (!recPaused) {
+    try { recorder.pause(); } catch { return showHint("This browser does not support pausing a recording; stop and record again instead."); }
+    recPaused = true; recAccumMs += performance.now() - recStartT;
+    $("btn_rec_pause").innerHTML = ICON("i-play") + "<span>Resume</span>";
+    $("rec_state").textContent = "Paused";
+  } else {
+    recorder.resume();
+    recPaused = false; recStartT = performance.now();
+    $("btn_rec_pause").innerHTML = ICON("i-pause") + "<span>Pause</span>";
+    $("rec_state").textContent = "Recording…";
+  }
+});
+
+$("btn_rec_stop").addEventListener("click", () => {
+  if (!recorder) return;
+  clearInterval(recTimerId);
+  try { recorder.stop(); } catch { /* noop */ }
+  recStream.getTracks().forEach(t => t.stop());
+  recorder = null;
+  $("btn_rec_start").disabled = busy;
+  $("btn_rec_pause").disabled = true;
+  $("btn_rec_stop").disabled = true;
+  $("rec_state").textContent = "Stopped";
+});
+
+/* recording level meter */
+function startRecMeter() {
+  analysing = true;
+  const ctx = getAudioCtx();
+  const srcNode = ctx.createMediaStreamSource(recStream);
+  const an = ctx.createAnalyser();
+  an.fftSize = 512;
+  srcNode.connect(an);
+  const buf = new Float32Array(an.fftSize);
+  const tick = () => {
+    if (!analysing) return;
+    an.getFloatTimeDomainData(buf);
+    let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+    const rms = Math.sqrt(s / buf.length);
+    const db = 20 * Math.log10(Math.max(rms, 1e-6));
+    const norm = Math.min(1, Math.max(0, (db + 60) / 60));
+    $("rec_level").style.width = (norm * 100).toFixed(1) + "%";
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function stopRecMeter() {
+  analysing = false;
+  $("rec_level").style.width = "0%";
+}
+
+/* ---------- upload (format/size validation → decodeAudioData) ---------- */
+async function handleFile(file) {
+  if (busy) return;
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (!LIMITS.formats.includes(ext) && !file.type.startsWith("audio/")) {
+    return showError(`Unsupported file format ".${ext}". Supported: ${LIMITS.formats.join(" / ")}`);
+  }
+  if (file.size > LIMITS.maxFileMB * 1024 * 1024) {
+    return showError(`File is ${(file.size / 1048576).toFixed(1)}MB, exceeding the ${LIMITS.maxFileMB}MB limit`);
+  }
+  $("file_info").classList.remove("is-hidden");
+  $("file_info").textContent = "Decoding…";
+  try {
+    const buf = await file.arrayBuffer();
+    const audioBuffer = await decode(buf);
+    showFileInfo(file, audioBuffer);
+    setSource({ name: file.name, kind: "file", audioBuffer, duration: audioBuffer.duration });
+  } catch (e) {
+    $("file_info").textContent = "";
+    $("file_info").classList.add("is-hidden");
+    return showError("Audio decoding failed: the file may be corrupted, or its codec is not supported by the browser. Try converting it to MP3/WAV first.");
+  }
+}
+function decode(arrayBuffer) {
+  return new Promise((res, rej) => {
+    // slice(0) copies: decodeAudioData detaches the buffer it receives
+    getAudioCtx().decodeAudioData(arrayBuffer.slice(0), res, rej);
+  });
+}
+function showFileInfo(file, ab) {
+  $("file_info").classList.remove("is-hidden");
+  $("file_info").innerHTML =
+    ICON("i-check") + `<span class="ok-text"> ${escHtml(file.name)}</span> — ` +
+    `${(file.size / 1048576).toFixed(2)} MB · ${fmtTime(ab.duration)} · ${ab.sampleRate} Hz / ${ab.numberOfChannels} ch`;
+}
+const dz = $("drop_zone");
+dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag-over"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("drag-over"));
+dz.addEventListener("drop", (e) => {
+  e.preventDefault(); dz.classList.remove("drag-over");
+  const f = e.dataTransfer.files?.[0];
+  if (f) handleFile(f);
+});
+$("file_input").addEventListener("change", (e) => {
+  const f = e.target.files?.[0];
+  if (f) handleFile(f);
+  e.target.value = "";
+});
+
+/* ---------- source management ---------- */
+function setSource(s) {
+  source = s;
+  $("src_bar").classList.remove("is-hidden");
+  $("src_text").innerHTML =
+    ICON("i-check") + `<span>&nbsp;Current source: <b>${escHtml(s.name)}</b> · ${fmtTime(s.duration)}</span>`;
+  setButtons();
+}
+$("btn_src_clear").addEventListener("click", () => {
+  if (busy) return;
+  source = null;
+  $("src_bar").classList.add("is-hidden");
+  $("file_info").classList.add("is-hidden");
+  $("rec_timer").textContent = "00:00.0";
+  $("rec_state").textContent = "Not recorded";
+  setButtons();
+});
+
+/* ---------- offline parameters (same DSP semantics as live) ---------- */
+const osliders = [
+  { key: "semitones", id: "slider_osemitones", val: "val_osemitones", fmt: v => (v > 0 ? "+" : "") + (+v) + " st" },
+  { key: "formant_ratio", id: "slider_oformant",   val: "val_oformant",   fmt: v => "×" + (+v) },
+  { key: "breath", id: "slider_obreath",    val: "val_obreath",    fmt: v => String(+v) },
+  { key: "ring_mod", id: "slider_oring",      val: "val_oring",      fmt: v => (+v).toFixed(2) },
+  { id: "slider_oout_gain",  val: "val_oout_gain",  fmt: fmtDb },
+];
+osliders.forEach(s => {
+  $(s.id).addEventListener("input", () => { $(s.val).textContent = s.fmt($(s.id).value); });
+});
+let offlineRecExtras = {};
+function applyOfflineVoice(p) {
+  osliders.filter(s => s.key).forEach(s => {
+    $(s.id).value = p[s.key];
+    $(s.val).textContent = s.fmt($(s.id).value);
+    paintSlider($(s.id));
+  });
+  $("chk_robot").checked = p.f0_lock > 0;
+  offlineRecExtras = {
+    tilt_db: p.tilt_db, lf_cut_db: p.lf_cut_db,
+    jitter_cents: p.jitter_cents, unvoiced_bypass: p.unvoiced_bypass,
+  };
+}
+const offlinePresetGroup = $("seg_presets_offline");
+const presetButtons = offlinePresetGroup.querySelectorAll("button");
+presetButtons.forEach(button => { button.disabled = true; });
+api("/api/presets").then(({ok, data}) => {
+  if (!ok) throw new Error();
+  makeSegmented(offlinePresetGroup, (i, button) => {
+    applyOfflineVoice(data[button.dataset.preset]);
+  }).set(0);
+  presetButtons.forEach(button => { button.disabled = false; });
+}).catch(() => showError("Could not load factory presets. Reload to retry."));
+
+function currentParams() {
+  return {
+    semitones: +$("slider_osemitones").value,
+    formant_ratio: +$("slider_oformant").value,
+    breath: +$("slider_obreath").value,
+    ring_mod: +$("slider_oring").value,
+    f0_lock: $("chk_robot").checked ? 110 : 0,
+    output_gain_db: +$("slider_oout_gain").value,
+    ...offlineRecExtras,
+  };
+}
+
+/* ---------- pipeline: decode → WAV encode → upload → poll progress ---------- */
+let pollId = null, taskId = null;
+const PROC_LABEL = () => ICON("i-bolt") + "<span>Start Voice Processing</span>";
+
+function setProgress(pct, stage, eta) {
+  $("proc_panel").classList.remove("is-hidden");
+  $("proc_bar").style.width = (pct * 100).toFixed(1) + "%";
+  $("proc_pct").textContent = Math.round(pct * 100) + "%";
+  $("proc_stage").innerHTML = pct >= 1
+    ? ICON("i-check") + "<span>" + escHtml(stage) + "</span>"
+    : '<span class="spinner"></span><span>' + escHtml(stage) + "</span>";
+  $("proc_eta").textContent = eta ?? "";
+}
+
+async function toMono48k(audioBuffer) {
+  if (audioBuffer.sampleRate === 48000 && audioBuffer.numberOfChannels === 1) return audioBuffer;
+  const len = Math.max(1, Math.ceil(audioBuffer.duration * 48000));
+  const off = new OfflineAudioContext(1, len, 48000);
+  const src = off.createBufferSource();
+  src.buffer = audioBuffer;
+  src.connect(off.destination);
+  src.start(0);
+  return off.startRendering();
+}
+
+async function encodeWav(f32, sr, onProg) {
+  const n = f32.length;
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const wstr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVE");
+  wstr(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wstr(36, "data"); v.setUint32(40, n * 2, true);
+  const CH = 1 << 20;   // large chunks + yielding the main thread keeps long audio smooth
+  let o = 44;
+  for (let i = 0; i < n; i += CH) {
+    const end = Math.min(n, i + CH);
+    for (let j = i; j < end; j++) {
+      const s = Math.max(-1, Math.min(1, f32[j]));
+      v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      o += 2;
+    }
+    onProg?.(end / n);
+    await new Promise(r => setTimeout(r));
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+function uploadWav(blob, fields, onProg) {
+  return new Promise((res, rej) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/offline/process");
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProg(e.loaded / e.total); };
+    xhr.onload = () => {
+      let d = {}; try { d = JSON.parse(xhr.responseText); } catch { /* noop */ }
+      xhr.status === 200 ? res(d) : rej(new Error(d?.detail || `HTTP ${xhr.status}`));
+    };
+    xhr.onerror = () => rej(new Error("Network error: cannot reach the server"));
+    const fd = new FormData();
+    fd.append("file", blob, "input.wav");
+    Object.entries(fields).forEach(([k, val]) => fd.append(k, String(val)));
+    xhr.send(fd);
+  });
+}
+
+$("btn_process").addEventListener("click", async () => {
+  if (busy || !source) return;
+  busy = true; setButtons();
+  $("result_panel").classList.add("is-hidden");
+  $("result_empty").classList.remove("is-hidden");
+  $("btn_process").innerHTML = '<span class="spinner spinner-inverse"></span><span>Processing…</span>';
+  try {
+    // ① decode + resample to 48kHz mono
+    setProgress(0.02, "Decoding & resampling (48 kHz mono)");
+    const mono = await toMono48k(source.audioBuffer);
+    const f32 = mono.getChannelData(0);
+
+    // ② encode 16-bit WAV (chunked, yields the main thread)
+    const wavBlob = await encodeWav(f32, 48000,
+      (p) => setProgress(0.02 + p * 0.13, "Encoding upload format (WAV 16-bit)"));
+    if (wavBlob.size > LIMITS.maxUploadMB * 1024 * 1024) {
+      throw new Error("Converted WAV exceeds the server upload limit; please shorten the audio (≤15 minutes)");
+    }
+
+    // ③ upload (XHR with progress)
+    const resp = await uploadWav(wavBlob, currentParams(),
+      (p) => setProgress(0.15 + p * 0.15, "Uploading"));
+    taskId = resp.task_id;
+
+    // ④ poll server-side progress (mapped to 30%~100%)
+    await pollStatus();
+  } catch (e) {
+    showError(e.message || String(e));
+    busy = false; setButtons();
+    $("btn_process").innerHTML = PROC_LABEL();
+    $("proc_stage").innerHTML = ICON("i-x") + "<span>Cancelled</span>";
+  }
+});
+
+async function pollStatus() {
+  clearInterval(pollId);
+  return new Promise((resolve) => {
+    pollId = setInterval(async () => {
+      const { ok, data } = await api(`/api/offline/status/${taskId}`).catch(() => ({ ok: false, data: null }));
+      if (!ok || !data) return;   // transient network hiccup: retry next tick
+      if (data.state === "error") {
+        clearInterval(pollId);
+        showError(data.error || "Processing failed");
+        busy = false; setButtons();
+        $("btn_process").innerHTML = PROC_LABEL();
+        return resolve();
+      }
+      setProgress(
+        0.30 + data.progress * 0.70,
+        `Server: ${data.stage}` + (data.eta_s > 0 ? ` · ~${Math.ceil(data.eta_s)}s remaining` : ""),
+        data.eta_s > 0 ? `ETA estimated from processing throughput` : ""
+      );
+      if (data.state === "done") {
+        clearInterval(pollId);
+        showResult(data);
+        busy = false; setButtons();
+        $("btn_process").innerHTML = PROC_LABEL();
+        resolve();
+      }
+    }, 400);
+  });
+}
+
+/* ---------- result playback & download ---------- */
+const player = $("player");
+let resultUrl = "";
+const setPlayBtn = (playing) => {
+  $("btn_play").innerHTML = playing
+    ? ICON("i-pause") + "<span>Pause</span>"
+    : ICON("i-play") + "<span>Play</span>";
+};
+
+function showResult(info) {
+  resultUrl = `/api/offline/result/${taskId}`;
+  $("result_empty").classList.add("is-hidden");
+  $("result_panel").classList.remove("is-hidden");
+  $("result_info").innerHTML = ICON("i-check") + "<span>" +
+    `Done — duration ${fmtTime(info.duration_s)} · output ${(info.out_size / 1048576).toFixed(2)} MB · ` +
+    `params: ${escHtml(paramsText(info.params))}</span>`;
+  player.src = resultUrl;
+  player.volume = +$("slider_volume").value / 100;
+  $("t_dur").textContent = fmtTime(info.duration_s);
+  $("t_cur").textContent = "0:00";
+  $("slider_seek").value = 0;
+  paintSlider($("slider_seek"));
+  setPlayBtn(false);
+  $("btn_dl_wav").href = resultUrl;
+  $("btn_dl_wav").download = `chameleonvoice_${taskId}.wav`;
+  $("btn_dl_mp3").disabled = false;
+  $("dl_state").textContent = "";
+}
+const paramsText = (p) =>
+  `pitch ${p.semitones > 0 ? "+" : ""}${p.semitones}st · α ${p.formant_ratio}` +
+  (p.f0_lock > 0 ? ` · F0 lock ${p.f0_lock}Hz` : "") +
+  (p.breath > 0 ? ` · breath ${p.breath}` : "") +
+  (p.ring_mod > 0 ? ` · ring ${p.ring_mod}` : "");
+
+$("btn_play").addEventListener("click", () => {
+  if (player.paused) { player.play(); setPlayBtn(true); }
+  else { player.pause(); setPlayBtn(false); }
+});
+$("btn_audio_stop").addEventListener("click", () => {
+  player.pause(); player.currentTime = 0; setPlayBtn(false);
+});
+player.addEventListener("ended", () => setPlayBtn(false));
+player.addEventListener("timeupdate", () => {
+  $("t_cur").textContent = fmtTime(player.currentTime);
+  if (player.duration > 0) {
+    $("slider_seek").value = Math.round(player.currentTime / player.duration * 1000);
+    paintSlider($("slider_seek"));
+  }
+});
+$("slider_seek").addEventListener("input", () => {
+  if (player.duration > 0) player.currentTime = $("slider_seek").value / 1000 * player.duration;
+});
+$("slider_volume").addEventListener("input", () => {
+  player.volume = +$("slider_volume").value / 100;
+  $("val_volume").textContent = $("slider_volume").value + "%";
+});
+
+/* ---------- MP3 download (lazy-loaded lamejs, graceful WAV fallback) ---------- */
+function loadLame() {
+  return new Promise((res, rej) => {
+    if (window.lamejs) return res();
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js";
+    s.onload = () => window.lamejs ? res() : rej(new Error("bad"));
+    s.onerror = () => rej(new Error("load"));
+    document.head.appendChild(s);
+  });
+}
+function wavPcmInt16(arrayBuffer) {
+  const v = new DataView(arrayBuffer);
+  let o = 12;
+  while (o + 8 <= v.byteLength) {
+    const id = String.fromCharCode(v.getUint8(o), v.getUint8(o+1), v.getUint8(o+2), v.getUint8(o+3));
+    const sz = v.getUint32(o + 4, true);
+    if (id === "data") return new Int16Array(arrayBuffer, o + 8, Math.floor(sz / 2));
+    o += 8 + sz + (sz & 1);
+  }
+  throw new Error("WAV data chunk missing");
+}
+$("btn_dl_mp3").addEventListener("click", async () => {
+  if (!resultUrl || busy) return;
+  $("dl_state").textContent = "Preparing…";
+  try {
+    await loadLame();
+    $("dl_state").textContent = "Fetching WAV…";
+    const ab = await fetch(resultUrl).then(r => {
+      if (!r.ok) throw new Error("Result file expired; please process again");
+      return r.arrayBuffer();
+    });
+    const pcm = wavPcmInt16(ab);
+    const enc = new lamejs.Mp3Encoder(1, 48000, 128);
+    const parts = [], CH = 1152 * 50;
+    for (let i = 0; i < pcm.length; i += CH) {
+      const b = enc.encodeBuffer(pcm.subarray(i, Math.min(pcm.length, i + CH)));
+      if (b.length) parts.push(new Int8Array(b));
+      if ((i / CH) % 20 === 0) {
+        $("dl_state").textContent = `MP3 encoding ${Math.round(i / pcm.length * 100)}%`;
+        await new Promise(r => setTimeout(r));
+      }
+    }
+    const end = enc.flush();
+    if (end.length) parts.push(new Int8Array(end));
+    const url = URL.createObjectURL(new Blob(parts, { type: "audio/mpeg" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `chameleonvoice_${taskId}.mp3`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    $("dl_state").textContent = "MP3 download started";
+  } catch (e) {
+    $("dl_state").textContent = "";
+    showError(e.message === "load"
+      ? "MP3 encoder failed to load (possibly offline); please use the WAV download instead."
+      : "MP3 export failed: " + e.message);
+  }
+});
+
+/* ============================================================
+ * AUTO-RECOMMEND WIZARD (backend/recommend, plan §7)
+ * ============================================================ */
+const REC = { questions: null, answers: {}, idx: 0, target: "live", result: null };
+const wizSigned = (v, u = "") => (v > 0 ? "+" : "") + String(+v) + u;
+
+function openWizard(target) {
+  REC.target = target;
+  REC.answers = {}; REC.idx = 0; REC.result = null;
+  $("wizard_apply").classList.add("is-hidden");
+  $("wizard_overlay").classList.remove("is-hidden");
+  $("wizard_close").focus();
+  if (REC.questions) return renderWizQuestion();
+  $("wizard_body").innerHTML = `<div class="wiz-loading"><span class="spinner"></span><span>Loading questions…</span></div>`;
+  api("/api/recommend/questions")
+    .then(({ ok, data }) => {
+      if (!ok || !data?.questions) { closeWizard(); return showError("Failed to load recommendation questions"); }
+      REC.questions = data.questions;
+      renderWizQuestion();
+    })
+    .catch(() => { closeWizard(); showError("Failed to load recommendation questions"); });
+}
+function closeWizard() { $("wizard_overlay").classList.add("is-hidden"); }
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("wizard_overlay").classList.contains("is-hidden")) closeWizard();
+});
+
+function renderWizQuestion() {
+  const q = REC.questions[REC.idx];
+  $("wizard_apply").classList.add("is-hidden");
+  $("wizard_back").classList.toggle("is-hidden", REC.idx === 0);
+  $("wizard_body").innerHTML = `
+    <div class="wiz-counter">Question ${REC.idx + 1} of ${REC.questions.length}</div>
+    <div class="wiz-question">${escHtml(q.label)}</div>
+    <div class="wiz-options">
+      ${q.options.map(o => `<button type="button" data-key="${o.key}" class="btn btn-secondary wiz-opt">${escHtml(o.label)}</button>`).join("")}
+    </div>`;
+  $("wizard_body").querySelectorAll(".wiz-opt").forEach(b =>
+    b.addEventListener("click", () => {
+      REC.answers[q.id] = b.dataset.key;
+      if (REC.idx + 1 < REC.questions.length) { REC.idx += 1; renderWizQuestion(); }
+      else requestRec();
+    }));
+}
+
+async function requestRec() {
+  $("wizard_back").classList.remove("is-hidden");
+  $("wizard_body").innerHTML = `<div class="wiz-loading"><span class="spinner"></span><span>Generating recommendation…</span></div>`;
+  const { ok, data } = await api("/api/recommend", { answers: REC.answers }).catch(() => ({ ok: false, data: null }));
+  if (!ok || !data?.recommended) { closeWizard(); return showError("Recommendation failed: " + (data?.detail || "server error")); }
+  REC.result = data;
+  renderWizPreview();
+}
+
+function renderWizPreview() {
+  const p = REC.result.recommended;
+  const rows = [
+    ["Pitch shift", wizSigned(p.semitones, " st")],
+    ["Formant ratio α", "×" + String(p.formant_ratio)],
+    ...(p.f0_lock > 0 ? [["F0 lock", Math.round(p.f0_lock) + " Hz"]] : []),
+    ...(p.breath > 0 ? [["Breath intensity", String(p.breath)]] : []),
+    ...(p.ring_mod > 0 ? [["Ring modulation", (+p.ring_mod).toFixed(2)]] : []),
+    ...(p.jitter_cents > 0 ? [["Jitter", wizSigned(p.jitter_cents, "¢")]] : []),
+    ...(p.tilt_db !== 0 ? [["Tilt (high shelf)", wizSigned(p.tilt_db, " dB")]] : []),
+    ...(p.lf_cut_db !== 0 ? [["LF cut", wizSigned(p.lf_cut_db, " dB")]] : []),
+    ...(REC.target === "live" ? [["Monitor wet mix", Math.round(p.wet_ratio * 100) + "%"]] : []),
+  ];
+  const warnHtml = (REC.result.warnings || []).length
+    ? `<div class="wiz-warn">${ICON("i-warn")}<div>${REC.result.warnings.map(escHtml).join("<br>")}</div></div>` : "";
+  $("wizard_body").innerHTML = `
+    <div class="wiz-base">Based on preset <b>${escHtml(REC.result.preset_base)}</b> · confidence ${Math.round(REC.result.confidence * 100)}%</div>
+    <div class="wiz-params">
+      ${rows.map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")}
+    </div>
+    <div class="wiz-note">Nothing is applied yet — review the parameters, then confirm.</div>
+    ${warnHtml}`;
+  $("wizard_apply").classList.remove("is-hidden");
+}
+
+$("wizard_back").addEventListener("click", () => {
+  if (!REC.questions) return;
+  if (REC.result) { REC.result = null; REC.idx = REC.questions.length - 1; }
+  else if (REC.idx > 0) { REC.idx -= 1; }
+  renderWizQuestion();
+});
+$("wizard_close").addEventListener("click", closeWizard);
+$("wizard_overlay").addEventListener("click", (e) => { if (e.target === $("wizard_overlay")) closeWizard(); });
+
+$("wizard_apply").addEventListener("click", async () => {
+  if (!REC.result) return;
+  const p = REC.result.recommended;
+  if (REC.target === "live") {
+    const { ok } = await api("/api/params", p).catch(() => ({ ok: false }));
+    if (!ok) return showError("Failed to apply recommendation");
+    syncFromApplied(p);
+  } else {
+    applyOfflineVoice(p);
+  }
+  closeWizard();
+  showHint("Recommendation applied — fine-tune any slider if needed");
+});
+$("btn_recommend_live").addEventListener("click", () => openWizard("live"));
+$("btn_recommend_offline").addEventListener("click", () => openWizard("offline"));
+
+/* ---------- initial state ---------- */
+document.body.dataset.tab = "live";
+
+/* ---------- startup: fetch server limits ---------- */
+(async () => {
+  const { ok, data } = await api("/api/offline/limits").catch(() => ({ ok: false, data: null }));
+  if (ok && data) {
+    LIMITS.maxUploadMB = data.max_upload_mb;    // server limit (converted WAV)
+    LIMITS.maxDurationS = data.max_duration_s;
+    LIMITS.formats = data.formats;
+  }
+  setButtons();
+})();
+</script>
+</body>
+</html>

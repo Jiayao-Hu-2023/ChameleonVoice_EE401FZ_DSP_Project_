@@ -1,0 +1,8 @@
+10 speakers, 80 enrollment files, 60 probes
+Condition  correct/total  median paired F0 ratio  median output F0 (Hz)
+Dry         54/60                  1.000                  157.3
+Original    53/60                  1.002                  158.7
+Male        14/60                  0.671                  102.4
+Female       9/60                  1.455                  228.5
+Cartoon     12/60                  1.336                  207.3
+Robot       22/60                  0.751                  110.4

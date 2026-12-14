@@ -1,0 +1,189 @@
+{
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "presets": {
+    "Original": {
+      "semitones": 0.0,
+      "formant_ratio": 1.0,
+      "wet_ratio": 0.5,
+      "breath": 0.0,
+      "ring_mod": 0.0,
+      "f0_lock": 0.0,
+      "tilt_db": 0.0,
+      "lf_cut_db": 0.0,
+      "jitter_cents": 0.0,
+      "unvoiced_bypass": false
+    },
+    "Male": {
+      "semitones": -7.0,
+      "formant_ratio": 0.95,
+      "wet_ratio": 0.85,
+      "breath": 0.0,
+      "ring_mod": 0.0,
+      "f0_lock": 0.0,
+      "tilt_db": 0.0,
+      "lf_cut_db": 0.0,
+      "jitter_cents": 0.0,
+      "unvoiced_bypass": false
+    },
+    "Female": {
+      "semitones": 6.5,
+      "formant_ratio": 1.22,
+      "wet_ratio": 0.85,
+      "breath": 0.06,
+      "ring_mod": 0.0,
+      "f0_lock": 0.0,
+      "tilt_db": 3.0,
+      "lf_cut_db": -2.5,
+      "jitter_cents": 8.0,
+      "unvoiced_bypass": true
+    },
+    "Cartoon": {
+      "semitones": 5.0,
+      "formant_ratio": 1.28,
+      "wet_ratio": 0.9,
+      "breath": 0.15,
+      "ring_mod": 0.0,
+      "f0_lock": 0.0,
+      "tilt_db": 0.0,
+      "lf_cut_db": 0.0,
+      "jitter_cents": 0.0,
+      "unvoiced_bypass": false
+    },
+    "Robot": {
+      "semitones": 0.0,
+      "formant_ratio": 1.0,
+      "wet_ratio": 0.9,
+      "breath": 0.0,
+      "ring_mod": 0.0,
+      "f0_lock": 110.0,
+      "tilt_db": 0.0,
+      "lf_cut_db": 0.0,
+      "jitter_cents": 0.0,
+      "unvoiced_bypass": false
+    }
+  },
+  "results": [
+    {
+      "source": "1272-128104-0000",
+      "preset": "Original",
+      "input_f0_hz": 113.844,
+      "output_f0_hz": 115.371,
+      "target_f0_hz": 113.844,
+      "error_pct": 1.341,
+      "samples": 281040,
+      "peak": 0.46161,
+      "mean_rtf": 0.02605,
+      "p95_block_ms": 0.3584
+    },
+    {
+      "source": "1272-128104-0000",
+      "preset": "Male",
+      "input_f0_hz": 113.844,
+      "output_f0_hz": 76.244,
+      "target_f0_hz": 75.982,
+      "error_pct": 0.345,
+      "samples": 281040,
+      "peak": 0.51154,
+      "mean_rtf": 0.02515,
+      "p95_block_ms": 0.3485
+    },
+    {
+      "source": "1272-128104-0000",
+      "preset": "Female",
+      "input_f0_hz": 113.844,
+      "output_f0_hz": 166.959,
+      "target_f0_hz": 165.718,
+      "error_pct": 0.749,
+      "samples": 281040,
+      "peak": 0.40847,
+      "mean_rtf": 0.03211,
+      "p95_block_ms": 0.4251
+    },
+    {
+      "source": "1272-128104-0000",
+      "preset": "Cartoon",
+      "input_f0_hz": 113.844,
+      "output_f0_hz": 153.875,
+      "target_f0_hz": 151.964,
+      "error_pct": 1.258,
+      "samples": 281040,
+      "peak": 0.44569,
+      "mean_rtf": 0.02971,
+      "p95_block_ms": 0.3737
+    },
+    {
+      "source": "1272-128104-0000",
+      "preset": "Robot",
+      "input_f0_hz": 113.844,
+      "output_f0_hz": 109.915,
+      "target_f0_hz": 110.0,
+      "error_pct": -0.077,
+      "samples": 281040,
+      "peak": 0.48067,
+      "mean_rtf": 0.02488,
+      "p95_block_ms": 0.3336
+    },
+    {
+      "source": "1462-170138-0000",
+      "preset": "Original",
+      "input_f0_hz": 187.039,
+      "output_f0_hz": 186.95,
+      "target_f0_hz": 187.039,
+      "error_pct": -0.048,
+      "samples": 698400,
+      "peak": 0.36689,
+      "mean_rtf": 0.02403,
+      "p95_block_ms": 0.3315
+    },
+    {
+      "source": "1462-170138-0000",
+      "preset": "Male",
+      "input_f0_hz": 187.039,
+      "output_f0_hz": 124.871,
+      "target_f0_hz": 124.834,
+      "error_pct": 0.03,
+      "samples": 698400,
+      "peak": 0.43376,
+      "mean_rtf": 0.02377,
+      "p95_block_ms": 0.337
+    },
+    {
+      "source": "1462-170138-0000",
+      "preset": "Female",
+      "input_f0_hz": 187.039,
+      "output_f0_hz": 271.684,
+      "target_f0_hz": 272.264,
+      "error_pct": -0.213,
+      "samples": 698400,
+      "peak": 0.33869,
+      "mean_rtf": 0.02924,
+      "p95_block_ms": 0.3993
+    },
+    {
+      "source": "1462-170138-0000",
+      "preset": "Cartoon",
+      "input_f0_hz": 187.039,
+      "output_f0_hz": 249.03,
+      "target_f0_hz": 249.667,
+      "error_pct": -0.255,
+      "samples": 698400,
+      "peak": 0.34553,
+      "mean_rtf": 0.02844,
+      "p95_block_ms": 0.3744
+    },
+    {
+      "source": "1462-170138-0000",
+      "preset": "Robot",
+      "input_f0_hz": 187.039,
+      "output_f0_hz": 107.664,
+      "target_f0_hz": 110.0,
+      "error_pct": -2.124,
+      "samples": 698400,
+      "peak": 0.59923,
+      "mean_rtf": 0.0235,
+      "p95_block_ms": 0.338
+    }
+  ]
+}
